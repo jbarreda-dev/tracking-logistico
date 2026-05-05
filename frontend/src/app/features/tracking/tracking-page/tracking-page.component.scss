@@ -1,0 +1,122 @@
+.tracking-container {
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+  background: #f5f6fa;
+  min-height: 100vh;
+}
+
+.tracking-card {
+  width: 100%;
+  max-width: 700px;
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  margin-bottom: 0.5rem;
+}
+
+p {
+  color: #555;
+}
+
+.tracking-form {
+  margin-top: 1.5rem;
+}
+
+.search-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+input {
+  flex: 1;
+  padding: 0.7rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+button {
+  padding: 0.7rem 1.2rem;
+  border: none;
+  border-radius: 6px;
+  background: #2c7be5;
+  color: white;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #999;
+  cursor: not-allowed;
+}
+
+.field-error {
+  color: #d9534f;
+  display: block;
+  margin-top: 0.3rem;
+}
+
+.alert-error {
+  margin-top: 1rem;
+  padding: 0.8rem;
+  background: #ffe5e5;
+  color: #d9534f;
+  border-radius: 6px;
+}
+
+.result-card {
+  margin-top: 2rem;
+}
+
+.status-header {
+  margin-bottom: 1.5rem;
+}
+
+.status-label {
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.timeline {
+  position: relative;
+  margin-top: 1rem;
+  padding-left: 1.5rem;
+  border-left: 2px solid #ddd;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -9px;
+  top: 5px;
+  width: 14px;
+  height: 14px;
+  background: #2c7be5;
+  border-radius: 50%;
+}
+
+.timeline-content {
+  margin-left: 0.5rem;
+}
+
+.timeline-content p {
+  margin: 0.2rem 0;
+}
+
+.timeline-content span {
+  display: block;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.timeline-content small {
+  color: #999;
+}

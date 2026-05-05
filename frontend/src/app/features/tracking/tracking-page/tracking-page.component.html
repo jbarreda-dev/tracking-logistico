@@ -1,0 +1,63 @@
+<main class="tracking-container">
+  <section class="tracking-card">
+    <h1>Consulta de Tracking Logístico</h1>
+    <p>Ingresa tu número de guía para conocer el estado actual del envío.</p>
+
+    <form [formGroup]="trackingForm" (ngSubmit)="searchTracking()" class="tracking-form">
+      <label for="guide">Número de guía</label>
+
+      <div class="search-row">
+        <input
+          id="guide"
+          type="text"
+          formControlName="guide"
+          placeholder="Ej. ALMO-1001"
+        />
+
+        <button type="submit" [disabled]="isLoading">
+          {{ isLoading ? 'Consultando...' : 'Consultar' }}
+        </button>
+      </div>
+
+      <small class="field-error" *ngIf="guideControl?.touched && guideControl?.hasError('required')">
+        El número de guía es requerido.
+      </small>
+
+      <small class="field-error" *ngIf="guideControl?.touched && guideControl?.hasError('pattern')">
+        Solo se permiten letras, números y guiones.
+      </small>
+    </form>
+
+    <div class="alert-error" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <section class="result-card" *ngIf="trackingResult">
+      <div class="status-header">
+        <span class="status-label">Estado actual</span>
+        <h2>{{ trackingResult.currentStatus }}</h2>
+        <p>
+          {{ trackingResult.currentWarehouse.name }}
+          <span *ngIf="trackingResult.currentWarehouse.address">
+            — {{ trackingResult.currentWarehouse.address }}
+          </span>
+        </p>
+      </div>
+
+      <h3>Historial de ruta</h3>
+
+      <div class="timeline">
+        <article class="timeline-item" *ngFor="let item of trackingResult.history">
+          <div class="timeline-dot"></div>
+
+          <div class="timeline-content">
+            <strong>{{ item.status }}</strong>
+            <p>{{ item.description }}</p>
+            <span>{{ item.warehouse }}</span>
+            <small>{{ item.eventDate | date:'dd/MM/yyyy HH:mm' }}</small>
+          </div>
+        </article>
+      </div>
+    </section>
+  </section>
+</main>
